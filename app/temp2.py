@@ -12,18 +12,18 @@ print("Банан" * len(numbers))
 print(list(numbers))
 
 
-start, step, counter = 6,3,10
+start, step, counter = 6, 3, 10
 print([*range(start, counter * step + start, step)])
 
-l1=[1,2,3]
-l2=[3,2,1]
-l3=[1,3,2]
-if l1==l3:
+l1 = [1, 2, 3]
+l2 = [3, 2, 1]
+l3 = [1, 3, 2]
+if l1 == l3:
     print("true")
 else:
     print("false")
 
-        
+
 for i in range(2):
     for j in range(1, 6):
         if j % 2 == 1:
@@ -31,14 +31,15 @@ for i in range(2):
         if j == 3:
             break
         print(i, j)
-        
-        
+
+
 def func():
     yield from range(1, 4)
 
+
 for n in func():
-    print(n, end=')')
-    
+    print(n, end=")")
+
 import turtle
 import math
 
@@ -64,8 +65,10 @@ def draw_house():
         t.color("black", fill)
         t.begin_fill()
         for _ in range(2):
-            t.forward(w); t.left(90)
-            t.forward(h); t.left(90)
+            t.forward(w)
+            t.left(90)
+            t.forward(h)
+            t.left(90)
         t.end_fill()
 
     # --- земля ---
@@ -100,10 +103,16 @@ def draw_house():
         rect(wx, -30, 40, 40, "lightskyblue")
         # крестовина
         t.color("black")
-        t.penup(); t.goto(wx + 20, -30)
-        t.setheading(90); t.pendown(); t.forward(40)
-        t.penup(); t.goto(wx, -10)
-        t.setheading(0); t.pendown(); t.forward(40)
+        t.penup()
+        t.goto(wx + 20, -30)
+        t.setheading(90)
+        t.pendown()
+        t.forward(40)
+        t.penup()
+        t.goto(wx, -10)
+        t.setheading(0)
+        t.pendown()
+        t.forward(40)
 
     # --- солнце ---
     sun_x, sun_y, sun_r = 180, 165, 35
@@ -123,14 +132,16 @@ def draw_house():
         y1 = sun_y + (sun_r + 5) * math.sin(rad)
         x2 = sun_x + (sun_r + 20) * math.cos(rad)
         y2 = sun_y + (sun_r + 20) * math.sin(rad)
-        t.penup(); t.goto(x1, y1)
-        t.pendown(); t.goto(x2, y2)
+        t.penup()
+        t.goto(x1, y1)
+        t.pendown()
+        t.goto(x2, y2)
 
     # --- облако из трёх кругов ---
     t.color("white", "white")
     for cx, cy, r in [(-180, 120, 25), (-210, 130, 30), (-240, 120, 25)]:
         t.penup()
-        t.goto(cx, cy - r)      # центр круга окажется в (cx, cy)
+        t.goto(cx, cy - r)  # центр круга окажется в (cx, cy)
         t.setheading(0)
         t.pendown()
         t.begin_fill()
